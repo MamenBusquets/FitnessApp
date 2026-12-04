@@ -6,6 +6,8 @@ import com.mamen.fitnessapp.ui.screen.ProfileScreen
 import com.mamen.fitnessapp.ui.screen.WeightTrackingScreen
 import com.mamen.fitnessapp.ui.theme.FitnessAppTheme
 import android.os.Bundle
+import android.util.Log
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -30,14 +32,37 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.auth
 import com.mamen.fitnessapp.ui.screen.ExerciseScreen
 import com.mamen.fitnessapp.ui.screen.RoutineScreen
 
 
 class MainActivity : ComponentActivity() {
+    private lateinit var auth: FirebaseAuth
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        auth = Firebase.auth
+        val TAG = "MainActivity"
+        auth.signInAnonymously()
+            .addOnCompleteListener(this) { task ->
+                if (task.isSuccessful) {
+                    // Sign in success, update UI with the signed-in user's information
+                    Log.d(TAG, "signInAnonymously:success")
+                    val user = auth.currentUser
+                } else {
+                    // If sign in fails, display a message to the user.
+                    Log.w(TAG, "signInAnonymously:failure", task.exception)
+                    Toast.makeText(
+                        baseContext,
+                        "Authentication failed.",
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                }
+            }
         setContent {
             FitnessAppTheme() {
                 FitnessApp()
@@ -45,7 +70,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
-
 enum class Screen(val label: String, val icon: ImageVector) {
     PROFILE("Perfil", Icons.Default.Person),
     WEIGHT_TRACKING("Pes", Icons.Default.MonitorWeight),
