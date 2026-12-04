@@ -1,6 +1,5 @@
 package com.mamen.fitnessapp.ui.components
 
-import androidx.compose.runtime.Composable
 import androidx.compose.material3.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
@@ -11,16 +10,15 @@ import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CalendariPicker(
+fun CalendariPicker (
     label: String,
     selectedDateMillis: Long?,
     onDateSelected: (Long) -> Unit,
     modifier: Modifier = Modifier
 ) {
     // Controla si el calendari està obert
-    var showDatePicker by remember { mutableStateOf(false) }
+    var showDatePicker by remember { mutableStateOf(false)}
 
     // Convertim la data a un text
     val formattedDate = selectedDateMillis?.let { formatDate(it) } ?: ""
@@ -87,7 +85,7 @@ fun CalendariPicker(
 }
 
 // Funció auxiliar per mostrar la data
-private fun formatDate(millis: Long): String {
+fun formatDate(millis: Long): String {
 
     val formatter = SimpleDateFormat(
         "dd/MM/yyyy",
