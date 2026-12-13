@@ -34,7 +34,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.auth
 import com.mamen.fitnessapp.ui.screen.ExerciseScreen
 import com.mamen.fitnessapp.ui.screen.RoutineScreen
 
@@ -45,7 +44,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        auth = Firebase.auth
+        auth = FirebaseAuth.getInstance()
         val TAG = "MainActivity"
         auth.signInAnonymously()
             .addOnCompleteListener(this) { task ->
@@ -74,7 +73,6 @@ enum class Screen(val label: String, val icon: ImageVector) {
     PROFILE("Perfil", Icons.Default.Person),
     WEIGHT_TRACKING("Pes", Icons.Default.MonitorWeight),
     EXERCISE("Exercicis", Icons.Default.FitnessCenter),
-
     ROUTINE("Rutina", Icons.Default.EditCalendar)
 }
 
